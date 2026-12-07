@@ -150,7 +150,7 @@
 <body>
     <div class="header">
         <h1>Privacy Policy</h1>
-        <p>Vanish · Last updated: 25 November 2026</p>
+        <p>Vanish · Last updated: 7 December 2026</p>
     </div>
 
     <div class="container">
@@ -173,7 +173,7 @@
 
         <div class="section">
             <h2>3. What data is processed, and where?</h2>
-            <p>Vanish has <strong>no account and no analytics</strong>. We never receive your photos, files, notes or any other content in readable form. The only exception is the mailbox for handovers by link (section 4) and for answers to requests (section 5), which holds only encrypted files that we cannot read.</p>
+            <p>Vanish has <strong>no account and no analytics</strong>. We never receive your photos, files, notes or any other content in readable form. The only exception is the mailbox for handovers (section 4) and for answers to requests (section 5). It holds only encrypted files or a key part, with which we cannot read anything on our own.</p>
             <ul>
                 <li><strong>Vault:</strong> Photos, videos, files and notes you put into Vanish are stored on your device, encrypted with AES-256-GCM. The key is kept in your device's Keychain and never leaves the device.</li>
                 <li><strong>Presets and settings:</strong> If iCloud is enabled, your presets and settings are synchronised through your own iCloud account (Apple's key-value storage). Vault content is not synchronised.</li>
@@ -185,16 +185,17 @@
 
         <div class="section">
             <h2>4. Sealed handover</h2>
-            <p>When you hand an item over sealed, Vanish creates an encrypted <code>.vanish</code> file on your device. You send it yourself, through a messenger, AirDrop, email or any other way you choose. When you hand over a file, we are not involved and receive nothing.</p>
+            <p>When you hand an item over sealed, Vanish creates an encrypted <code>.vanish</code> file on your device. You send it yourself, through a messenger, AirDrop, email or any other way you choose. We never receive the file itself.</p>
             <p>The file contains the item and the conditions you set (for example how long it may be opened, how many views, or a place). If you protect it with a code, the code is not stored in the file. Received items are stored in the recipient's vault on the recipient's device.</p>
             <p><strong>Handover by link:</strong> If you share a sealed handover as a link instead of a file, your app uploads the encrypted file to the mailbox (section 5, same service provider), and the recipient loads it through the link in the app or in the browser on <code>vanishapp.app</code>. The key is only in the link itself (in the part after the <code>#</code>, which browsers never send to a server) or is protected by your code, which you send separately. We cannot read the content.</p>
+            <p><strong>Handover as a file (from version 1.9):</strong> So that you keep control after sending, your app also registers a file handover with the mailbox. The entry is not the file but a random key part (32 bytes) which, together with a part inside the file, forms the key. We cannot read anything with it. When the handover expires or you withdraw it, the mailbox deletes the key part and the file can no longer be opened, even as a copy. Before opening, the recipient is told that the sender will know it was opened. Without internet, or without App Attest support, the app creates the file as before, without the mailbox; then there is no confirmation and no expiry through the mailbox.</p>
             <ul>
-                <li><strong>What is stored there:</strong> the encrypted file, the link ID (a random number), the file size, the time of upload, the validity, whether the link may be opened only once, a check value of your app's delete key, and the number of fetches and whether the link has been opened.</li>
+                <li><strong>What is stored there:</strong> the encrypted file, the link ID (a random number), the file size, the time of upload, the validity, whether the link may be opened only once, a check value of your app's delete key, and the number of fetches and whether the link has been opened. Since 1.9 also: the state of the handover (unopened, opened, expired, withdrawn), the time of creation and of first opening, for files the key part (not readable by us) and, if you set a code, a check value derived from it (not reversible) with a counter for failed attempts. If you allowed notifications, the mailbox also stores your iPhone’s Apple device token per handover, plus the notification language and the environment (development or production), so that you learn it was opened or expired unopened. The notification contains no content and no file name.</li>
                 <li><strong>Protection against abuse:</strong> Only the genuine Vanish app may upload. For this it uses Apple App Attest: the mailbox stores, per device, an App Attest key ID, the matching public key, a counter, the time of registration and the time of last use. If a device is not used to upload for 12 months, the mailbox deletes this data together with the daily count; the app registers again when needed. It also counts, per device and day, the number and size of uploaded files (daily limit); earlier days are deleted with the next upload. None of this contains a name, Apple ID or phone number.</li>
-                <li><strong>How long:</strong> until the link expires, for “view once” until it is first opened, at most 31 days after upload. Then the file is permanently deleted. Emergency wipe makes your app withdraw links that have not been opened yet.</li>
+                <li><strong>How long:</strong> until the link expires, for “view once” until it is first opened, at most 31 days after upload. Then the file is permanently deleted. On expiry, on withdrawal and on the first opening of a “view once” handover, the mailbox deletes the content, the key part and the device token immediately. Only an entry without content (state and timestamps) remains for another 30 days so that your app can show the status, and is then deleted. Emergency wipe makes your app withdraw handovers that have not been opened yet.</li>
                 <li><strong>Legal basis:</strong> The handover is based on Art. 6(1)(b) GDPR, the App Attest check and the daily limits on Art. 6(1)(f) GDPR (protecting the storage against abuse). IP addresses and third countries are handled as described in section 5.</li>
             </ul>
-            <p>If you prefer not to use the mailbox, you can still hand over a file.</p>
+            <p>Handovers with confirmation and expiry use the mailbox; there is no switch to turn this off. If you have no internet, the app creates the file without the mailbox and without confirmation.</p>
         </div>
 
         <div class="section">
@@ -242,7 +243,7 @@
             <ul>
                 <li><strong>Access:</strong> All data is visible in the app on your device</li>
                 <li><strong>Deletion:</strong> Delete items in the app, or delete the app to remove all data on the device; iCloud data can be deleted in iPhone Settings</li>
-                <li><strong>Mailbox:</strong> Deleting the request in the app or using emergency wipe empties the mailbox; otherwise nothing is delivered any more 7 days after the request expires at the latest, and everything is permanently deleted 16 days after upload at the latest. Handovers by link are deleted when they expire, for “view once” after the first opening, at the latest 31 days after upload.</li>
+                <li><strong>Mailbox:</strong> Deleting the request in the app or using emergency wipe empties the mailbox; otherwise nothing is delivered any more 7 days after the request expires at the latest, and everything is permanently deleted 16 days after upload at the latest. Handovers are deleted when they expire, for “view once” after the first opening, and immediately on withdrawal (content, key part, device token); the entry without content, with state and timestamps, follows 30 days later.</li>
                 <li><strong>Control:</strong> You decide when items are deleted</li>
             </ul>
         </div>
