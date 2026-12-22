@@ -150,7 +150,7 @@
 <body>
     <div class="header">
         <h1>Privacy Policy</h1>
-        <p>Vanish · Last updated: 7 December 2026</p>
+        <p>Vanish · Last updated: 22 December 2026</p>
     </div>
 
     <div class="container">
@@ -173,7 +173,7 @@
 
         <div class="section">
             <h2>3. What data is processed, and where?</h2>
-            <p>Vanish has <strong>no account and no analytics</strong>. We never receive your photos, files, notes or any other content in readable form. The only exception is the mailbox for handovers (section 4) and for answers to requests (section 5). It holds only encrypted files or a key part, with which we cannot read anything on our own.</p>
+            <p>Vanish has <strong>no account and, without your consent, no analytics</strong>. Only if you agree does the app count anonymously which features you use (section 6). We never receive your photos, files, notes or any other content in readable form. The only exception is the mailbox for handovers (section 4) and for answers to requests (section 5). It holds only encrypted files or a key part, with which we cannot read anything on our own.</p>
             <ul>
                 <li><strong>Vault:</strong> Photos, videos, files and notes you put into Vanish are stored on your device, encrypted with AES-256-GCM. The key is kept in your device's Keychain and never leaves the device.</li>
                 <li><strong>Presets and settings:</strong> If iCloud is enabled, your presets and settings are synchronised through your own iCloud account (Apple's key-value storage). Vault content is not synchronised.</li>
@@ -204,6 +204,7 @@
             <ul>
                 <li><strong>What is stored there:</strong> the encrypted answer files, the request ID (a random number), the file sizes and the time of upload. Also the validity of the request and a check value of the pickup key that only your app can use to collect. If notifications were allowed when you created the request, the mailbox also stores your iPhone's Apple device token so you can be notified of new answers. The token belongs to that request and is kept until the request expires or is deleted.</li>
                 <li><strong>What is not stored there:</strong> no names, texts, file names, keys or phone numbers. The content is encrypted so that only your iPhone can open it. We cannot read it.</li>
+                <li><strong>Name of the person answering:</strong> If the person answering enters a name, it is placed only inside the end-to-end encrypted answer; only you, the requester, can read it, and the server never sees it. On the website, the answerer's browser remembers something only if they tick “Remember on this device”: the name (key <code>vanish.answer.name</code>) and which items of a request they have already sent, and when (key <code>vanish.answer.sent</code>). For the latter, this browser's local storage holds per request only a non-reversible check value of the request, a check value of its items, the numbers of the sent items with their date and the request's expiry, not the request ID, its text or the items themselves. None of it is sent anywhere. It is removed by unticking the box or by clearing site data. Entries for a request are removed the next time a Vanish page for answering, opening or sealing is opened, once the request has expired or the last send was 62 days ago. The app remembers the same locally on the iPhone and removes it by the same rules the next time the app is opened; the emergency wipe removes everything at once.</li>
                 <li><strong>How long:</strong> until your app picks it up. At the latest 7 days after the request expires nothing is delivered any more, and at the latest 16 days after upload everything is permanently deleted, including the device token. If you delete the request in the app or use emergency wipe, the mailbox is emptied as well.</li>
                 <li><strong>Service providers:</strong> The mailbox runs at Cloudflare, Inc. (hosting and storage). Notifications are delivered through Apple (Apple Push Notification Service). The notification contains no content of the request.</li>
                 <li><strong>IP addresses:</strong> We do not store IP addresses in the mailbox; Cloudflare processes them briefly for technical reasons, among other things for rate limiting. We keep no logs of content or people.</li>
@@ -213,11 +214,24 @@
         </div>
 
         <div class="section">
-            <h2>6. Permissions</h2>
+            <h2>6. Anonymous usage statistics (only with your consent)</h2>
+            <p>From version 1.11, after a few days of use Vanish asks once whether you would like to help make the app better. Only if you agree (card on the start screen or Settings &rarr; Privacy) does the app count on your device how often you use certain features on a day, and send at most one completed day to our mailbox server each time you open it. Without your consent nothing is sent and no feature usage is counted. Until Vanish asks, it only remembers on the device on how many days you have used it; this never leaves the device without your consent. If you choose “No Thanks” or turn the statistics off, this is deleted too and no longer counted.</p>
+            <ul>
+                <li><strong>What is counted:</strong> app opened (once a day), photo, video or scan taken, “Timed Screenshots” turned on, sent sealed (including via the mailbox), request created and with which built-in template (your own templates only as “own”, without name or text), answer to a request received, vault opened, paywall shown (with its occasion, e.g. “Request”) and purchase of Vanish Pro (monthly, yearly or lifetime). With each report also: app version, app language, how long you have been using Vanish (only in steps: 0, 1, 2–3, 4–7, 8–14, 15–30, 31+ days) and whether you have Pro. If you answer the question “What do you use Vanish for?”, the chosen answer is sent along (fixed choices, no free text).</li>
+                <li><strong>What is never counted or sent:</strong> no device or user identifier, no advertising ID, no photos, files, notes, texts or names, no content of requests, no location. A report itself carries no date and no identifier; the server notes when it arrived. No report carries an identifier that connects it to other reports. We do not store IP addresses; Cloudflare processes them briefly for technical reasons, among other things for rate limiting. There is no tracking across apps or websites.</li>
+                <li><strong>Where:</strong> The daily totals go to the mailbox at <code>box.vanishapp.app</code> and are stored in Cloudflare Workers Analytics Engine, at the same service provider as the mailbox (Cloudflare, Inc., section 5, as processor). The server also counts only how many reports arrived in total on a day (daily limit), with no link to any device.</li>
+                <li><strong>How long:</strong> On the device only until the day has been sent (at most the last 7 days). In Analytics Engine at most 3 months, after which Cloudflare deletes the data.</li>
+                <li><strong>Withdrawal:</strong> You can turn the statistics off at any time in Settings &rarr; Privacy &rarr; “Anonymous Usage Statistics”. The app then deletes the counts not yet sent and sends nothing more. Emergency wipe removes the counts, your consent and the answer to the question. Daily totals already sent carry no identifier and therefore cannot be matched to a device or deleted individually.</li>
+                <li><strong>Legal basis and third countries:</strong> your consent (Art. 6(1)(a) GDPR; Section 25(1) TDDDG for storing the counts on the device). For Cloudflare and third countries the same applies as in section 5.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>7. Permissions</h2>
             <p>Only the camera is needed to use Vanish. Everything else is optional:</p>
             <ul>
                 <li><strong>Camera / Microphone:</strong> To take photos and videos. The microphone is only used in video mode.</li>
-                <li><strong>Photos:</strong> To import a photo or keep a copy in your library, only when you choose to.</li>
+                <li><strong>Photos:</strong> To import a photo or keep a copy in your library, only when you choose to. If you allow full access, Vanish notices new screenshots while the app is running. If “Timed Screenshots” is switched on, Vanish recognises their kind (for example a receipt or a boarding pass) on the device with Apple Vision. For “Timed Screenshots”, and for single screenshots you give an expiry with “Set to Expire”, Vanish stores only the photo’s identifier in the library, its kind and its expiry time, locally on the device, and nothing of the image content. None of this leaves your device. A photo is deleted only after you confirm the iOS prompt.</li>
                 <li><strong>Location:</strong> For deleting photos when you leave a place, and for place conditions on received handovers. Coordinates stay on the device and are never transmitted to us.</li>
                 <li><strong>Calendar:</strong> To delete a photo when an event ends. Only the end time is read.</li>
                 <li><strong>Face ID:</strong> To lock the vault. Handled entirely by iOS.</li>
@@ -227,29 +241,30 @@
         </div>
 
         <div class="section">
-            <h2>7. Data Sharing</h2>
-            <p>We do <strong>not</strong> share your data with third parties, except with the service providers of the mailbox (sections 4 and 5). There is:</p>
+            <h2>8. Data Sharing</h2>
+            <p>We do <strong>not</strong> share your data with third parties, except with the service providers of the mailbox (sections 4, 5 and 6). There is:</p>
             <ul>
                 <li>No advertising</li>
                 <li>No tracking services</li>
-                <li>No analytics or crash-reporting tools</li>
+                <li>No third-party analytics or crash-reporting tools (the anonymous usage statistics in section 6 run only with your consent, through our own mailbox)</li>
                 <li>No server on which we can read content (the mailbox in sections 4 and 5 stores only encrypted handovers and answers until they are opened, picked up or expire)</li>
             </ul>
         </div>
 
         <div class="section">
-            <h2>8. Your Rights</h2>
+            <h2>9. Your Rights</h2>
             <p>Under the GDPR you have the right to access, rectification, erasure, restriction and objection, and the right to lodge a complaint with a supervisory authority. The mailbox holds only encrypted data that we cannot attribute to any person. You control most of it directly. You can also exercise your rights under Art. 15–21 GDPR at any time via support@codecraftcom.de:</p>
             <ul>
                 <li><strong>Access:</strong> All data is visible in the app on your device</li>
                 <li><strong>Deletion:</strong> Delete items in the app, or delete the app to remove all data on the device; iCloud data can be deleted in iPhone Settings</li>
                 <li><strong>Mailbox:</strong> Deleting the request in the app or using emergency wipe empties the mailbox; otherwise nothing is delivered any more 7 days after the request expires at the latest, and everything is permanently deleted 16 days after upload at the latest. Handovers are deleted when they expire, for “view once” after the first opening, and immediately on withdrawal (content, key part, device token); the entry without content, with state and timestamps, follows 30 days later.</li>
+                <li><strong>Usage statistics:</strong> Withdraw your consent at any time in Settings &rarr; Privacy (section 6); withdrawal applies to the future</li>
                 <li><strong>Control:</strong> You decide when items are deleted</li>
             </ul>
         </div>
 
         <div class="section">
-            <h2>9. Contact</h2>
+            <h2>10. Contact</h2>
             <p>For privacy questions, contact us at:</p>
             <p><a href="mailto:support@codecraftcom.de">support@codecraftcom.de</a></p>
         </div>

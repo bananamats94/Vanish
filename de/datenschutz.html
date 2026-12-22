@@ -150,7 +150,7 @@
 <body>
     <div class="header">
         <h1>Datenschutzerklärung</h1>
-        <p>Vanish · Stand: 07.12.2026</p>
+        <p>Vanish · Stand: 22.12.2026</p>
     </div>
 
     <div class="container">
@@ -173,7 +173,7 @@
 
         <div class="section">
             <h2>3. Welche Daten werden wo verarbeitet?</h2>
-            <p>Vanish hat <strong>kein Konto und keine Analyse</strong>. Wir erhalten nie deine Fotos, Dateien, Notizen oder andere Inhalte im Klartext. Einzige Ausnahme ist der Briefkasten für Übergaben (Abschnitt 4) und für Antworten auf Anfragen (Abschnitt 5). Dort liegen nur verschlüsselte Dateien oder ein Schlüsselteil, mit denen wir allein nichts lesen können.</p>
+            <p>Vanish hat <strong>kein Konto und ohne deine Zustimmung keine Analyse</strong>. Nur wenn du zustimmst, zählt die App anonym, welche Funktionen du nutzt (Abschnitt 6). Wir erhalten nie deine Fotos, Dateien, Notizen oder andere Inhalte im Klartext. Einzige Ausnahme ist der Briefkasten für Übergaben (Abschnitt 4) und für Antworten auf Anfragen (Abschnitt 5). Dort liegen nur verschlüsselte Dateien oder ein Schlüsselteil, mit denen wir allein nichts lesen können.</p>
             <ul>
                 <li><strong>Tresor:</strong> Fotos, Videos, Dateien und Notizen in Vanish liegen auf deinem Gerät, verschlüsselt mit AES-256-GCM. Der Schlüssel liegt im Schlüsselbund deines Geräts und verlässt es nie.</li>
                 <li><strong>Presets und Einstellungen:</strong> Ist iCloud aktiv, werden deine Presets und Einstellungen über dein eigenes iCloud-Konto abgeglichen (Apples Schlüssel-Wert-Speicher). Tresor-Inhalte werden nicht abgeglichen.</li>
@@ -204,6 +204,7 @@
             <ul>
                 <li><strong>Was dort liegt:</strong> die verschlüsselten Antwortdateien, die Anfrage-ID (eine Zufallszahl), die Dateigrößen und der Zeitpunkt des Hochladens. Außerdem die Gültigkeit der Anfrage und ein Prüfwert des Abholschlüssels, mit dem nur deine App abholen kann. Hattest du Mitteilungen erlaubt, als du die Anfrage erstellt hast, speichert der Briefkasten zusätzlich das Apple-Geräte-Token deines iPhones, damit du über neue Antworten benachrichtigt wirst. Das Token gehört zu dieser Anfrage und bleibt, bis die Anfrage abläuft oder gelöscht wird.</li>
                 <li><strong>Was dort nicht liegt:</strong> keine Namen, Texte, Dateinamen, Schlüssel oder Telefonnummern. Der Inhalt ist so verschlüsselt, dass nur dein iPhone ihn öffnen kann. Wir können ihn nicht lesen.</li>
+                <li><strong>Name der antwortenden Person:</strong> Gibt die antwortende Person einen Namen ein, steht er nur in der Ende-zu-Ende-verschlüsselten Antwort; nur du als Anfragender kannst ihn lesen, der Server sieht ihn nie. Auf der Webseite merkt sich der Browser der antwortenden Person nur dann etwas, wenn sie „Auf diesem Gerät merken“ ankreuzt: den Namen (Schlüssel <code>vanish.answer.name</code>) und, welche Punkte einer Anfrage sie schon gesendet hat und wann (Schlüssel <code>vanish.answer.sent</code>). Für Letzteres liegen je Anfrage nur ein nicht umkehrbarer Prüfwert der Anfrage, ein Prüfwert der Punkte, die Nummern der gesendeten Punkte mit Datum und die Gültigkeit der Anfrage im lokalen Speicher dieses Browsers, nicht die Anfrage-ID, der Text oder die Punkte selbst. Nichts davon wird gesendet. Es verschwindet, wenn der Haken entfernt wird oder die Website-Daten gelöscht werden. Einträge zu einer Anfrage werden beim nächsten Öffnen einer Vanish-Seite zum Antworten, Öffnen oder Versiegeln entfernt, sobald die Anfrage abgelaufen ist oder das letzte Senden 62 Tage zurückliegt. Die App merkt sich dasselbe lokal auf dem iPhone und entfernt es nach denselben Regeln beim nächsten Öffnen der App; das Notfall-Löschen entfernt alles sofort.</li>
                 <li><strong>Wie lange:</strong> bis zur Abholung durch deine App. Spätestens 7 Tage nach Ablauf der Anfrage wird nichts mehr ausgeliefert, und spätestens 16 Tage nach dem Hochladen wird alles endgültig gelöscht, auch das Geräte-Token. Löschst du die Anfrage in der App oder nutzt das Notfall-Löschen, wird auch der Briefkasten geleert.</li>
                 <li><strong>Dienstleister:</strong> Der Briefkasten läuft bei Cloudflare, Inc. (Hosting und Speicherung). Benachrichtigungen werden über Apple (Apple Push Notification Service) zugestellt. Die Mitteilung enthält keinen Inhalt der Anfrage.</li>
                 <li><strong>IP-Adressen:</strong> Wir speichern IP-Adressen nicht im Briefkasten; Cloudflare verarbeitet sie technisch bedingt kurzzeitig, u. a. für die Mengenbegrenzung. Wir führen keine Protokolle über Inhalte oder Personen.</li>
@@ -213,11 +214,24 @@
         </div>
 
         <div class="section">
-            <h2>6. Berechtigungen</h2>
+            <h2>6. Anonyme Nutzungsstatistik (nur mit deiner Zustimmung)</h2>
+            <p>Ab Version 1.11 fragt Vanish nach einigen Tagen Nutzung einmal, ob du mithelfen möchtest, die App besser zu machen. Nur wenn du zustimmst (Karte auf dem Start oder Einstellungen &rarr; Datenschutz), zählt die App auf deinem Gerät, wie oft du an einem Tag bestimmte Funktionen nutzt, und sendet bei jedem Öffnen höchstens einen abgeschlossenen Tag an unseren Briefkasten-Server. Ohne Zustimmung wird nichts gesendet und keine Nutzung von Funktionen gezählt. Bis Vanish fragt, merkt es sich nur auf dem Gerät, an wie vielen Tagen du es genutzt hast; das verlässt das Gerät nie ohne Zustimmung. Mit „Nein danke“ oder beim Ausschalten wird auch das gelöscht und nicht mehr gezählt.</p>
+            <ul>
+                <li><strong>Was gezählt wird:</strong> App geöffnet (einmal am Tag), Foto, Video oder Scan aufgenommen, „Screenshots auf Zeit“ eingestellt, versiegelt gesendet (auch per Briefkasten), Anfrage erstellt und mit welcher mitgelieferten Vorlage (eigene Vorlagen nur als „eigene“, ohne Name oder Text), Antwort auf eine Anfrage erhalten, Tresor geöffnet, Bezahlseite gezeigt (mit Anlass, z.&nbsp;B. „Anfordern“) und Kauf von Vanish Pro (Monat, Jahr oder dauerhaft). Dazu je Sendung: App-Version, App-Sprache, wie lange du Vanish schon nutzt (nur in Stufen: 0, 1, 2–3, 4–7, 8–14, 15–30, 31+ Tage) und ob du Pro hast. Beantwortest du die Frage „Wofür nutzt du Vanish?“, wird die gewählte Antwort mitgesendet (feste Auswahl, kein Freitext).</li>
+                <li><strong>Was nie gezählt oder gesendet wird:</strong> keine Geräte- oder Nutzerkennung, keine Werbe-ID, keine Fotos, Dateien, Notizen, Texte oder Namen, keine Inhalte von Anfragen, kein Standort. Eine Sendung enthält selbst kein Datum und keine Kennung; der Server vermerkt, wann sie ankam. Keine Sendung trägt eine Kennung, die sie mit anderen Sendungen verbindet. Wir speichern keine IP-Adressen; Cloudflare verarbeitet sie technisch bedingt kurzzeitig, u.&nbsp;a. für die Mengenbegrenzung. Es gibt kein Tracking über Apps oder Websites hinweg.</li>
+                <li><strong>Wo:</strong> Die Tagessummen gehen an den Briefkasten auf <code>box.vanishapp.app</code> und werden in Cloudflare Workers Analytics Engine abgelegt, beim selben Dienstleister wie der Briefkasten (Cloudflare, Inc., Abschnitt 5, als Auftragsverarbeiter). Auf dem Server zählt außerdem nur, wie viele Sendungen an einem Tag insgesamt eingingen (Tageslimit), ohne Bezug zu einem Gerät.</li>
+                <li><strong>Wie lange:</strong> Auf dem Gerät nur, bis der Tag gesendet ist (höchstens die letzten 7 Tage). In Analytics Engine höchstens 3 Monate, danach löscht Cloudflare die Daten.</li>
+                <li><strong>Widerruf:</strong> Du kannst die Statistik jederzeit in Einstellungen &rarr; Datenschutz &rarr; „Anonyme Nutzungsstatistik“ ausschalten. Dann löscht die App die noch nicht gesendeten Zähler und sendet nichts mehr. Das Notfall-Löschen löscht Zähler, Zustimmung und die Antwort auf die Frage. Schon gesendete Tagessummen tragen keine Kennung und lassen sich daher nicht einzeln einem Gerät zuordnen oder löschen.</li>
+                <li><strong>Rechtsgrundlage und Drittländer:</strong> deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG für das Speichern der Zähler auf dem Gerät). Für Cloudflare und Drittländer gilt dasselbe wie in Abschnitt 5.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>7. Berechtigungen</h2>
             <p>Für Vanish ist nur die Kamera nötig. Alles andere ist freiwillig:</p>
             <ul>
                 <li><strong>Kamera / Mikrofon:</strong> Für Fotos und Videos. Das Mikrofon wird nur im Videomodus genutzt.</li>
-                <li><strong>Fotos:</strong> Um ein Foto zu importieren oder eine Kopie in deiner Mediathek zu behalten, nur wenn du das wählst.</li>
+                <li><strong>Fotos:</strong> Um ein Foto zu importieren oder eine Kopie in deiner Mediathek zu behalten, nur wenn du das wählst. Hast du vollen Zugriff erlaubt, bemerkt Vanish neue Screenshots, solange die App läuft. Ist „Screenshots auf Zeit“ eingeschaltet, erkennt Vanish ihre Sorte (zum Beispiel Kassenbon oder Bordkarte) mit Apple Vision auf dem Gerät. Für „Screenshots auf Zeit“ und für einzelne Screenshots, denen du mit „Ablauf setzen“ eine Frist gibst, speichert Vanish nur die Kennung des Fotos in der Mediathek, die Sorte und die Ablaufzeit, lokal auf dem Gerät, nichts vom Bildinhalt. Nichts davon verlässt dein Gerät. Gelöscht wird ein Foto erst, wenn du die Abfrage von iOS bestätigst.</li>
                 <li><strong>Standort:</strong> Um Fotos zu löschen, wenn du einen Ort verlässt, und für Ortsbedingungen bei empfangenen Übergaben. Koordinaten bleiben auf dem Gerät und werden nie an uns übertragen.</li>
                 <li><strong>Kalender:</strong> Um ein Foto zu löschen, wenn ein Termin endet. Nur die Endzeit wird gelesen.</li>
                 <li><strong>Face ID:</strong> Um den Tresor zu sperren. Vollständig durch iOS abgewickelt.</li>
@@ -227,29 +241,30 @@
         </div>
 
         <div class="section">
-            <h2>7. Weitergabe von Daten</h2>
-            <p>Wir geben <strong>keine</strong> Daten an Dritte weiter, außer an die Dienstleister des Briefkastens (Abschnitte 4 und 5). Es gibt:</p>
+            <h2>8. Weitergabe von Daten</h2>
+            <p>Wir geben <strong>keine</strong> Daten an Dritte weiter, außer an die Dienstleister des Briefkastens (Abschnitte 4, 5 und 6). Es gibt:</p>
             <ul>
                 <li>Keine Werbung</li>
                 <li>Keine Tracking-Dienste</li>
-                <li>Keine Analyse- oder Absturzberichts-Werkzeuge</li>
+                <li>Keine fremden Analyse- oder Absturzberichts-Werkzeuge (die anonyme Nutzungsstatistik in Abschnitt 6 läuft nur mit deiner Zustimmung über unseren eigenen Briefkasten)</li>
                 <li>Keinen Server, auf dem wir Inhalte lesen können (der Briefkasten in den Abschnitten 4 und 5 speichert nur verschlüsselte Übergaben und Antworten, bis sie geöffnet, abgeholt oder abgelaufen sind)</li>
             </ul>
         </div>
 
         <div class="section">
-            <h2>8. Deine Rechte</h2>
+            <h2>9. Deine Rechte</h2>
             <p>Nach der DSGVO hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Widerspruch sowie das Recht, dich bei einer Aufsichtsbehörde zu beschweren. Der Briefkasten enthält nur verschlüsselte Daten, die wir keiner Person zuordnen können. Das meiste kontrollierst du direkt. Deine Rechte nach Art. 15–21 DSGVO kannst du außerdem jederzeit über support@codecraftcom.de ausüben:</p>
             <ul>
                 <li><strong>Auskunft:</strong> Alle Daten siehst du in der App auf deinem Gerät</li>
                 <li><strong>Löschung:</strong> Lösche Inhalte in der App oder lösche die App, um alle Daten auf dem Gerät zu entfernen; iCloud-Daten löschst du in den iPhone-Einstellungen</li>
                 <li><strong>Briefkasten:</strong> Anfrage in der App löschen oder Notfall-Löschen leert den Briefkasten; sonst wird er spätestens 7 Tage nach Ablauf der Anfrage nicht mehr ausgeliefert und spätestens 16 Tage nach dem Hochladen endgültig gelöscht. Übergaben werden nach Ablauf, bei „Nur einmal ansehen“ nach dem ersten Öffnen, bei Zurückziehen sofort gelöscht (Inhalt, Schlüsselteil, Geräte-Token); der inhaltslose Eintrag mit Zustand und Zeitstempeln folgt 30 Tage danach.</li>
+                <li><strong>Nutzungsstatistik:</strong> Einwilligung jederzeit widerrufen in Einstellungen &rarr; Datenschutz (Abschnitt 6); der Widerruf gilt für die Zukunft</li>
                 <li><strong>Kontrolle:</strong> Du bestimmst, wann Inhalte gelöscht werden</li>
             </ul>
         </div>
 
         <div class="section">
-            <h2>9. Kontakt</h2>
+            <h2>10. Kontakt</h2>
             <p>Bei Fragen zum Datenschutz erreichst du uns unter:</p>
             <p><a href="mailto:support@codecraftcom.de">support@codecraftcom.de</a></p>
         </div>
